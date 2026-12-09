@@ -12,5 +12,14 @@ resource "aws_directory_service_region" "directory_service_regions" {
     subnet_ids = each.value.vpc_settings.subnet_ids
     vpc_id     = each.value.vpc_settings.vpc_id
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
